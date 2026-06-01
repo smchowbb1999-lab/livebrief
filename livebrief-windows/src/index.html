@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LiveBrief Windows</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <h1>LiveBrief</h1>
+          <p class="muted">Windows</p>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-button active" data-view="capture">Capture</button>
+          <button class="nav-button" data-view="settings">Settings</button>
+          <button class="nav-button" data-view="notes">Notes</button>
+        </nav>
+
+        <div class="storage-note">
+          <span>Recordings</span>
+          <strong>Documents\LiveBrief Recordings</strong>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section id="captureView" class="view active">
+          <div class="toolbar">
+            <select id="captureMode" class="control">
+              <option value="system">System Audio</option>
+              <option value="microphone">Microphone</option>
+              <option value="conference">Conference</option>
+            </select>
+            <select id="desktopSource" class="control wide"></select>
+            <button id="refreshSourcesBtn" class="secondary">Refresh</button>
+            <button id="startBtn" class="primary">Start</button>
+            <button id="stopBtn" class="secondary" disabled>Stop</button>
+            <label class="switch">
+              <input id="saveRecording" type="checkbox">
+              <span>Save Recording</span>
+            </label>
+            <button id="importBtn" class="secondary">Import Audio</button>
+            <input id="audioFileInput" type="file" accept="audio/*" hidden>
+            <button id="copyBtn" class="secondary" disabled>Copy Markdown</button>
+          </div>
+
+          <div class="status-card">
+            <div>
+              <h2 id="sessionTitle">System audio</h2>
+              <p id="statusText">Ready.</p>
+            </div>
+            <span id="statusBadge" class="badge">Idle</span>
+          </div>
+
+          <div class="metrics">
+            <div><span>Mode</span><strong id="modeMetric">System Audio</strong></div>
+            <div><span>Segments</span><strong id="segmentsMetric">0</strong></div>
+            <div><span>Chunk</span><strong id="chunkMetric">30s</strong></div>
+            <div><span>Recording</span><strong id="recordingMetric">Off</strong></div>
+          </div>
+
+          <div class="panels">
+            <section class="panel">
+              <h3>Rolling Summary</h3>
+              <div id="summaryBox" class="text-box muted">No summary yet.</div>
+            </section>
+            <section class="panel">
+              <h3>Transcript</h3>
+              <div id="transcriptBox" class="text-box muted">No transcript yet.</div>
+            </section>
+          </div>
+        </section>
+
+        <section id="settingsView" class="view">
+          <div class="settings-grid">
+            <section class="panel">
+              <h3>API Keys</h3>
+              <label>Google AI Studio key</label>
+              <input id="geminiKey" class="input" type="password" autocomplete="off">
+              <label>DeepSeek key</label>
+              <input id="deepSeekKey" class="input" type="password" autocomplete="off">
+              <button id="saveSettingsBtn" class="primary">Save Settings</button>
+            </section>
+
+            <section class="panel">
+              <h3>Models</h3>
+              <label>Transcript model</label>
+              <input id="transcriptModel" class="input" value="gemini-3-flash-lite">
+              <label>Summary provider</label>
+              <select id="summaryProvider" class="input">
+                <option value="deepseek">DeepSeek</option>
+                <option value="gemini">Gemini</option>
+              </select>
+              <label>Summary model</label>
+              <input id="summaryModel" class="input" value="deepseek-v4-flash">
+              <label>Output language</label>
+              <select id="outputLanguage" class="input">
+                <option>Traditional Chinese</option>
+                <option>English</option>
+                <option>Simplified Chinese</option>
+              </select>
+              <label>Chunk seconds</label>
+              <input id="chunkSeconds" class="input" type="number" min="10" max="90" step="5" value="30">
+              <label>Summarize every N chunks</label>
+              <input id="summaryEvery" class="input" type="number" min="1" max="8" step="1" value="2">
+            </section>
+          </div>
+        </section>
+
+        <section id="notesView" class="view">
+          <div class="panel">
+            <h3>Saved Sessions</h3>
+            <div id="notesBox" class="text-box muted">No saved sessions yet.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

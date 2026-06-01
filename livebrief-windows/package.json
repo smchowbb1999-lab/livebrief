@@ -1,0 +1,14 @@
+{
+  "name": "livebrief-windows",
+  "version": "0.1.0",
+  "description": "Live transcription, summary, and optional recording for Windows meetings and browser audio.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check main.js && node --check preload.js && node --check src/renderer.js"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1"
+  }
+}

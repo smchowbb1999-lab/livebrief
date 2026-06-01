@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LiveBrief</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>LiveBrief</h1>
+          <p id="tabTitle" class="muted">No capturable tab selected</p>
+        </div>
+        <span id="statePill" class="pill idle">Idle</span>
+      </header>
+
+      <section class="settings" aria-label="Settings">
+        <label>
+          <span>Transcript source</span>
+          <select id="transcriptProvider">
+            <option value="gemini">Gemini audio - Google AI Studio key</option>
+            <option value="captions">YouTube captions - YouTube only</option>
+            <option value="openai">OpenAI audio transcription</option>
+          </select>
+        </label>
+
+        <label>
+          <span>Transcription API key</span>
+          <input id="transcribeApiKey" type="password" autocomplete="off" placeholder="Google AI Studio or OpenAI key" />
+        </label>
+
+        <div class="grid">
+          <label>
+            <span>Transcript model</span>
+            <input id="transcribeModel" type="text" value="gemini-2.5-flash" />
+          </label>
+          <label>
+            <span>Summary provider</span>
+            <select id="summaryProvider">
+              <option value="deepseek">DeepSeek</option>
+              <option value="gemini">Gemini</option>
+              <option value="openai">OpenAI</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            <span>Summary API key</span>
+            <input id="summaryApiKey" type="password" autocomplete="off" placeholder="DeepSeek, Google AI Studio, or OpenAI key" />
+          </label>
+          <label>
+            <span>Summary model</span>
+            <input id="summaryModel" type="text" value="deepseek-v4-flash" />
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            <span>Source</span>
+            <select id="sourceLanguage">
+              <option value="">Auto</option>
+              <option value="zh">Chinese</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label>
+            <span>Summary</span>
+            <select id="outputLanguage">
+              <option value="Traditional Chinese">Traditional Chinese</option>
+              <option value="English">English</option>
+              <option value="Simplified Chinese">Simplified Chinese</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid">
+          <label>
+            <span>Chunk seconds</span>
+            <input id="chunkSeconds" type="number" min="6" max="60" step="1" value="18" />
+          </label>
+          <label>
+            <span>Summarize every</span>
+            <input id="summaryEvery" type="number" min="1" max="10" step="1" value="2" />
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="keepAudio" type="checkbox" checked />
+          <span>Keep tab audio playing while captured</span>
+        </label>
+      </section>
+
+      <section class="controls" aria-label="Controls">
+        <button id="startBtn" class="primary">Start</button>
+        <button id="stopBtn" disabled>Stop</button>
+        <button id="enableAudioBtn" disabled>Sound</button>
+        <button id="saveBtn">Save settings</button>
+      </section>
+
+      <section class="status" aria-live="polite">
+        <strong id="statusLine">Ready.</strong>
+        <span id="statsLine">0 transcript segments</span>
+      </section>
+
+      <section class="output">
+        <div class="sectionHead">
+          <h2>Rolling Summary</h2>
+          <button id="copySummaryBtn">Copy</button>
+        </div>
+        <pre id="summaryBox" class="summaryBox">Start capture to build a summary.</pre>
+      </section>
+
+      <section class="output">
+        <div class="sectionHead">
+          <h2>Transcript</h2>
+          <div class="actions">
+            <button id="copyTranscriptBtn">Copy</button>
+            <button id="downloadBtn">MD</button>
+          </div>
+        </div>
+        <ol id="transcriptList" class="transcriptList"></ol>
+      </section>
+    </main>
+
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

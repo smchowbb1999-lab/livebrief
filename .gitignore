@@ -1,0 +1,41 @@
+.DS_Store
+
+# Local environments
+.venv/
+.env
+.env.*
+.codex/
+
+# Node/Electron
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Swift/Xcode
+.build/
+build/
+DerivedData/
+ModuleCache.noindex/
+.module-cache/
+**/.module-cache/
+*.xcuserstate
+*.xcuserdata/
+xcuserdata/
+**/xcuserdata/
+
+# Packaged outputs
+dist/
+packaged/
+*.app/
+*.zip
+*.dmg
+*.pkg
+
+# Local recordings and exports
+*.m4a
+*.mp3
+*.wav
+*.aac
+*.caf
