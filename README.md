@@ -15,7 +15,7 @@ Each app is designed around bring-your-own API keys. User keys are stored locall
 
 LiveBrief is an early prototype. It is useful for local testing and iteration, but it is not yet production hardened or packaged for app stores.
 
-Before publishing this repository publicly, choose and add an open source license.
+LiveBrief is licensed under the MIT License.
 
 ## Safety And Consent
 
